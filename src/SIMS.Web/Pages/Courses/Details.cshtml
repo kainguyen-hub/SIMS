@@ -1,0 +1,4 @@
+@page "{id:int}"
+@model SIMS.Web.Pages.Courses.DetailsModel
+@{ ViewData["Title"] = "Course details"; }
+<h1>Course details</h1>@if (Model.Course is null) { <div class="alert alert-warning">Course not found.</div> } else { <dl class="row"><dt class="col-sm-3">Code</dt><dd class="col-sm-9">@Model.Course.CourseCode</dd><dt class="col-sm-3">Name</dt><dd class="col-sm-9">@Model.Course.CourseName</dd><dt class="col-sm-3">Credits</dt><dd class="col-sm-9">@Model.Course.Credits</dd><dt class="col-sm-3">Lecturer</dt><dd class="col-sm-9">@(Model.Course.LecturerName ?? "Not assigned")</dd></dl> }

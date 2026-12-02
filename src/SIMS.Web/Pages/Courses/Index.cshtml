@@ -1,0 +1,7 @@
+@page
+@model SIMS.Web.Pages.Courses.IndexModel
+@{ ViewData["Title"] = "Courses"; }
+<h1>Courses</h1>
+<p><a class="btn btn-primary" asp-page="/Courses/Create">Add course</a></p>
+<form method="get" class="row g-2 mb-3"><div class="col-md-5"><label asp-for="Search" class="form-label">Search</label><input asp-for="Search" class="form-control" /></div><div class="col-auto align-self-end"><button class="btn btn-primary">Search</button></div></form>
+<table class="table table-striped"><thead><tr><th>Code</th><th>Name</th><th>Credits</th><th>Program</th><th>Lecturer</th><th>Actions</th></tr></thead><tbody>@foreach (var course in Model.Courses) { <tr><td>@course.CourseCode</td><td>@course.CourseName</td><td>@course.Credits</td><td>@course.ProgramCode</td><td>@course.LecturerName</td><td><a asp-page="/Courses/Details" asp-route-id="@course.CourseId">Details</a></td></tr> }</tbody></table>

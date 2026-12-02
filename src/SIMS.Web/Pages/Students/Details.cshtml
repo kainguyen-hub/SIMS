@@ -1,0 +1,5 @@
+@page "{id:int}"
+@model SIMS.Web.Pages.Students.DetailsModel
+@{ ViewData["Title"] = "Student details"; }
+<h1>Student details</h1>
+@if (Model.Student is null) { <div class="alert alert-warning">Student not found.</div> } else { <dl class="row"><dt class="col-sm-3">Code</dt><dd class="col-sm-9">@Model.Student.StudentCode</dd><dt class="col-sm-3">Name</dt><dd class="col-sm-9">@Model.Student.FirstName @Model.Student.LastName</dd><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Student.Email</dd><dt class="col-sm-3">Program</dt><dd class="col-sm-9">@Model.Student.ProgramName</dd></dl><a class="btn btn-secondary" asp-page="/Students/Index">Back</a> }

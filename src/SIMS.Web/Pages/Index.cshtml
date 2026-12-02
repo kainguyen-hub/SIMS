@@ -1,0 +1,11 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div>
+    <h1>Dashboard</h1>
+    @if (!User.Identity?.IsAuthenticated ?? true) { <p>Please <a asp-page="/Account/Login">sign in</a> to use the system.</p> }
+    else { <div class="row g-3"><div class="col-md-4"><div class="card"><div class="card-body"><h2 class="h5">Students</h2><p class="display-6">@Model.Dashboard.TotalStudents</p></div></div></div><div class="col-md-4"><div class="card"><div class="card-body"><h2 class="h5">Courses</h2><p class="display-6">@Model.Dashboard.TotalCourses</p></div></div></div><div class="col-md-4"><div class="card"><div class="card-body"><h2 class="h5">Outstanding tuition</h2><p class="display-6">@Model.Dashboard.OutstandingBalance.ToString("N0")</p></div></div></div></div> }
+</div>

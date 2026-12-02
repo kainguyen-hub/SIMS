@@ -1,0 +1,9 @@
+@page
+@model SIMS.Web.Pages.Import.IndexModel
+@{ ViewData["Title"] = "Import students"; }
+<h1>Import students</h1>
+<form method="post" enctype="multipart/form-data" class="mb-4"><div asp-validation-summary="ModelOnly" class="alert alert-danger"></div><div class="mb-3"><label asp-for="CsvFile" class="form-label">CSV file</label><input asp-for="CsvFile" type="file" accept=".csv" class="form-control" /><span asp-validation-for="CsvFile" class="text-danger"></span></div><button class="btn btn-primary">Upload CSV</button></form>
+@if (Model.SuccessMessage is not null) { <div class="alert alert-success">@Model.SuccessMessage</div> }
+<table class="table table-striped"><thead><tr><th>File name</th><th>Status</th><th>Total rows</th><th>Success rows</th><th>Failed rows</th><th>Created at</th><th></th></tr></thead><tbody>@foreach (var job in Model.Jobs) { <tr><td>@job.FileName</td><td>@job.Status</td><td>@job.TotalRows</td><td>@job.SuccessRows</td><td>@job.FailedRows</td><td>@job.CreatedAt.ToLocalTime()</td><td><a asp-page="/Import/Details" asp-route-id="@job.JobId">Details</a></td></tr> }</tbody></table>
+<nav aria-label="Import pages"><a class="btn btn-outline-secondary @(Model.PageNumber == 1 ? "disabled" : "")" asp-page="/Import/Index" asp-route-page="@(Model.PageNumber - 1)">Previous</a> <span class="mx-2">Page @Model.PageNumber</span><a class="btn btn-outline-secondary" asp-page="/Import/Index" asp-route-page="@(Model.PageNumber + 1)">Next</a></nav>
+@if (Model.HasRunningJobs) { <script>setTimeout(() => window.location.reload(), 5000);</script> }

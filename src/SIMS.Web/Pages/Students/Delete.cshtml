@@ -1,0 +1,4 @@
+@page "{id:int}"
+@model SIMS.Web.Pages.Students.DeleteModel
+@{ ViewData["Title"] = "Delete student"; }
+<h1>Delete student</h1><p>Are you sure you want to delete <strong>@Model.Student?.StudentCode</strong>?</p><form method="post"><input type="hidden" asp-for="Id" /><button class="btn btn-danger">Confirm delete</button> <a class="btn btn-secondary" asp-page="/Students/Index">Cancel</a></form>

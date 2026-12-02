@@ -1,0 +1,21 @@
+@page
+@model SIMS.Web.Pages.Accounts.IndexModel
+@{ ViewData["Title"] = "Accounts"; }
+<h1>Accounts</h1>
+<div class="alert alert-info">Administrators can create and manage lecturer and student accounts from this page.</div>
+<form method="post" class="col-lg-7">
+	<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+	@if (Model.SuccessMessage is not null) { <div class="alert alert-success">@Model.SuccessMessage</div> }
+	<div class="mb-3"><label asp-for="Input.Email" class="form-label">Email</label><input asp-for="Input.Email" class="form-control" /><span asp-validation-for="Input.Email" class="text-danger"></span></div>
+	<div class="mb-3"><label asp-for="Input.Password" class="form-label">Password</label><input asp-for="Input.Password" class="form-control" /><span asp-validation-for="Input.Password" class="text-danger"></span></div>
+	<div class="mb-3"><label asp-for="Input.Role" class="form-label">Role</label><select asp-for="Input.Role" class="form-select" id="Input_Role"><option value="Lecturer">Lecturer</option><option value="Student">Student</option></select><span asp-validation-for="Input.Role" class="text-danger"></span></div>
+	<div class="mb-3"><label asp-for="Input.FirstName" class="form-label">First name</label><input asp-for="Input.FirstName" class="form-control" /><span asp-validation-for="Input.FirstName" class="text-danger"></span></div>
+	<div class="mb-3"><label asp-for="Input.LastName" class="form-label">Last name</label><input asp-for="Input.LastName" class="form-control" /><span asp-validation-for="Input.LastName" class="text-danger"></span></div>
+	<div class="mb-3" id="staff-number-field"><label asp-for="Input.StaffNumber" class="form-label">Staff number</label><input asp-for="Input.StaffNumber" class="form-control" maxlength="20" /><span asp-validation-for="Input.StaffNumber" class="text-danger"></span></div>
+	<div class="mb-3" id="student-field"><label asp-for="Input.StudentId" class="form-label">Student</label><select asp-for="Input.StudentId" asp-items="Model.Students" class="form-select"><option value="">Select a student</option></select><span asp-validation-for="Input.StudentId" class="text-danger"></span></div>
+	<button class="btn btn-primary">Create account</button>
+</form>
+<h2 class="h4 mt-4">Existing accounts</h2>
+<table class="table table-striped"><thead><tr><th>Email</th><th>Role</th><th>Linked record</th><th>Created at</th></tr></thead><tbody>@foreach (var account in Model.Accounts) { <tr><td>@account.Email</td><td>@account.Role</td><td>@account.LinkedRecord</td><td>@(account.CreatedAt?.ToLocalTime().ToString("g") ?? "Not available")</td></tr> }</tbody></table>
+<nav aria-label="Account pages"><a class="btn btn-outline-secondary @(Model.PageNumber == 1 ? "disabled" : "")" asp-route-page="@(Model.PageNumber - 1)">Previous</a><span class="mx-2">Page @Model.PageNumber</span><a class="btn btn-outline-secondary" asp-route-page="@(Model.PageNumber + 1)">Next</a></nav>
+<script>function updateAccountFields(){const lecturer=document.getElementById('Input_Role').value==='Lecturer';document.getElementById('staff-number-field').hidden=!lecturer;document.getElementById('student-field').hidden=lecturer;}document.getElementById('Input_Role').addEventListener('change',updateAccountFields);updateAccountFields();</script>

@@ -1,0 +1,10 @@
+@page "{id:guid}"
+@model SIMS.Web.Pages.Import.DetailsModel
+@{ ViewData["Title"] = "Import details"; }
+<h1>Import details</h1>
+@if (Model.Job is null) { <div class="alert alert-warning">Import job was not found.</div> } else {
+<dl class="row"><dt class="col-sm-3">File name</dt><dd class="col-sm-9">@Model.Job.FileName</dd><dt class="col-sm-3">Status</dt><dd class="col-sm-9">@Model.Job.Status</dd><dt class="col-sm-3">Total rows</dt><dd class="col-sm-9">@Model.Job.TotalRows</dd><dt class="col-sm-3">Success rows</dt><dd class="col-sm-9">@Model.Job.SuccessRows</dd><dt class="col-sm-3">Failed rows</dt><dd class="col-sm-9">@Model.Job.FailedRows</dd><dt class="col-sm-3">Error</dt><dd class="col-sm-9">@Model.Job.ErrorMessage</dd></dl>
+@if (Model.IsCancellable) { <form method="post" asp-page-handler="Cancel" onsubmit="return confirm('Cancel this import job?');"><input type="hidden" asp-for="Id" /><button class="btn btn-warning">Cancel import</button></form> }
+<h2 class="h4 mt-4">Row errors</h2><table class="table table-striped"><thead><tr><th>Row number</th><th>Error code</th><th>Message</th></tr></thead><tbody>@foreach (var error in Model.Errors) { <tr><td>@error.RowNumber</td><td>@error.ErrorCode</td><td>@error.ErrorMessage</td></tr> }</tbody></table>
+<nav><a class="btn btn-outline-secondary" asp-route-page="@(Model.PageNumber - 1)">Previous</a> <span class="mx-2">Page @Model.PageNumber</span><a class="btn btn-outline-secondary" asp-route-page="@(Model.PageNumber + 1)">Next</a></nav>
+}

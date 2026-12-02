@@ -1,0 +1,4 @@
+@page
+@model SIMS.Web.Pages.Courses.CreateModel
+@{ ViewData["Title"] = "Add course"; }
+<h1>Add course</h1><form method="post" class="col-lg-7"><div asp-validation-summary="ModelOnly" class="alert alert-danger"></div><div class="mb-3"><label asp-for="Input.CourseCode" class="form-label">Course code</label><input asp-for="Input.CourseCode" class="form-control" /></div><div class="mb-3"><label asp-for="Input.CourseName" class="form-label">Course name</label><input asp-for="Input.CourseName" class="form-control" /></div><div class="mb-3"><label asp-for="Input.Credits" class="form-label">Credits</label><input asp-for="Input.Credits" class="form-control" /></div><div class="mb-3"><label asp-for="Input.ProgramId" class="form-label">Program</label><select asp-for="Input.ProgramId" asp-items="Model.Programs" class="form-select"><option value="">Select a program</option></select></div><button class="btn btn-primary">Save</button></form>
