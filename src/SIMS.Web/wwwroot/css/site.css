@@ -1,5 +1,24 @@
+:root {
+  --brand-600: #c2410c;
+  --brand-500: #ea580c;
+  --brand-400: #fb923c;
+  --brand-50: #fff7ed;
+  --brand-100: #ffedd5;
+  --bg: #fffaf5;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #fed7aa;
+  --success: #166534;
+  --danger: #b91c1c;
+  --warning: #92400e;
+  --info: #1d4ed8;
+}
+
 html {
   font-size: 14px;
+  position: relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,15 +27,206 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+.btn:focus-visible,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+a:focus-visible {
+  box-shadow: 0 0 0 0.2rem var(--surface), 0 0 0 0.4rem rgba(234, 88, 12, .25);
 }
 
 body {
-  margin-bottom: 60px;
+  margin: 0;
+  margin-bottom: 72px;
+  color: var(--text);
+  background: var(--bg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--brand-600);
+}
+
+a:hover {
+  color: var(--brand-500);
+}
+
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: 1rem;
+  z-index: 1100;
+  padding: .6rem 1rem;
+  color: #fff;
+  background: var(--brand-600);
+  border-radius: 0 0 .4rem .4rem;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+.site-navbar {
+  background: linear-gradient(135deg, var(--brand-600), var(--brand-500));
+  box-shadow: 0 2px 12px rgba(16, 24, 40, .12);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  letter-spacing: .08em;
+  font-weight: 800;
+}
+
+.brand-mark {
+  display: inline-grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  color: var(--brand-600);
+  background: var(--brand-100);
+  border-radius: .45rem;
+  place-items: center;
+  letter-spacing: 0;
+}
+
+.site-navbar .nav-link {
+  color: rgba(255, 255, 255, .86);
+  border-radius: .4rem;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, .12);
+}
+
+.site-navbar .nav-link.active,
+.site-navbar .site-brand.active {
+  color: var(--brand-600);
+  font-weight: 700;
+  background: #fff;
+  box-shadow: inset 0 -3px 0 var(--brand-600);
+}
+
+.user-name {
+  color: rgba(255, 255, 255, .86);
+  font-size: .9rem;
+}
+
+.notification-badge {
+  color: var(--brand-600);
+  background: #fff;
+}
+
+.page-shell {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 .25rem 1rem rgba(16, 24, 40, .06);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 .5rem 1.25rem rgba(154, 52, 18, .12);
+}
+
+.card-header {
+  color: var(--text);
+  background: var(--surface);
+  border-bottom: 2px solid var(--brand-400);
+}
+
+.table thead th {
+  color: var(--brand-600);
+  background: var(--brand-50);
+  white-space: nowrap;
+}
+
+.table-hover tbody tr:hover {
+  background: var(--brand-50);
+}
+
+.table-responsive {
+  border-radius: .5rem;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  border-color: var(--border);
+  border-radius: .45rem;
+}
+
+.text-muted {
+  color: var(--muted) !important;
+}
+
+.alert {
+  border-radius: .55rem;
+}
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--brand-600);
+  --bs-btn-border-color: var(--brand-600);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-500);
+  --bs-btn-hover-border-color: var(--brand-500);
+  --bs-btn-active-bg: var(--brand-600);
+  --bs-btn-active-border-color: var(--brand-600);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--brand-600);
+  --bs-btn-border-color: var(--brand-600);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-600);
+  --bs-btn-hover-border-color: var(--brand-600);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand-500);
+}
+
+.site-footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 1rem 0;
+  color: var(--muted);
+  background: var(--surface);
+  border-top: 2px solid var(--brand-400);
+}
+
+@media (max-width: 991.98px) {
+  .user-actions {
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: .5rem !important;
+    padding: .75rem 0;
+  }
 }
