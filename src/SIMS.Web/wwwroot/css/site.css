@@ -239,3 +239,11 @@ a:hover {
   background-color: #ffffff;
   font-weight: 700;
 }
+
+/* Brand: no white box behind the wordmark */
+.navbar .navbar-brand,
+.navbar .navbar-brand.active {
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
