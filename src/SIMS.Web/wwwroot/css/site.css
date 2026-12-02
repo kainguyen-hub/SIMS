@@ -230,3 +230,12 @@ a:hover {
     padding: .75rem 0;
   }
 }
+
+/* Active menu item: dark text on the white pill */
+.navbar .navbar-nav .nav-link.active,
+.navbar .navbar-nav .nav-link.active:hover,
+.navbar .navbar-nav .nav-link.active:focus {
+  color: #c2410c !important;
+  background-color: #ffffff;
+  font-weight: 700;
+}
