@@ -73,7 +73,8 @@ public sealed class EnrollmentRepository(SimsDbContext db) : IEnrollmentReposito
                 x.Course.Lecturer == null
                     ? null
                     : x.Course.Lecturer.FirstName + " " + x.Course.Lecturer.LastName,
-                x.EnrolledAt))
+                 x.EnrolledAt)
+             { Grade = x.Grade })
         .ToListAsync(ct);
 
     public async Task<IReadOnlyList<EnrollmentDto>> ListByStudentAsync(
@@ -99,7 +100,8 @@ public sealed class EnrollmentRepository(SimsDbContext db) : IEnrollmentReposito
                 x.Course.Lecturer == null
                     ? null
                     : x.Course.Lecturer.FirstName + " " + x.Course.Lecturer.LastName,
-                x.EnrolledAt))
+                 x.EnrolledAt)
+             { Grade = x.Grade })
         .ToListAsync(ct);
 
     public Task<bool> HasForCourseAsync(int courseId, CancellationToken ct) =>

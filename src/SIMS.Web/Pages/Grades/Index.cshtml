@@ -1,0 +1,64 @@
+@page
+@model SIMS.Web.Pages.Grades.IndexModel
+@{ ViewData["Title"] = "Grades"; }
+<h1>Grades</h1>
+<form method="get" class="row g-2 mb-4">
+	<div class="col-md-6">
+		<label asp-for="CourseId" class="form-label">Course</label>
+		<select asp-for="CourseId" class="form-select">
+			<option value="0">Select a course</option>
+			@foreach (var course in Model.Courses)
+			{
+				<option value="@course.CourseId">@course.CourseCode - @course.CourseName</option>
+			}
+		</select>
+	</div>
+	<div class="col-auto align-self-end">
+		<button class="btn btn-primary">Load grades</button>
+	</div>
+</form>
+@if (Model.CourseId > 0)
+{
+	<table class="table table-striped">
+		<thead>
+			<tr><th>Student code</th><th>Student name</th><th>Grade</th><th>Action</th></tr>
+		</thead>
+		<tbody>
+			@foreach (var grade in Model.Grades)
+			{
+				<tr>
+					<td>@grade.StudentCode</td>
+					<td>@grade.StudentName</td>
+					<td>
+						<form method="post" asp-page-handler="SaveGrade" class="row g-2 align-items-center">
+							<input type="hidden" name="enrollmentId" value="@grade.EnrollmentId" />
+							<input type="hidden" name="courseId" value="@Model.CourseId" />
+							<input type="hidden" name="page" value="@Model.PageNumber" />
+							<div class="col-auto">
+								<label for="grade-@grade.EnrollmentId" class="visually-hidden">Grade for @grade.StudentName</label>
+								<input id="grade-@grade.EnrollmentId" name="grade" value="@grade.Grade" type="number" class="form-control" min="0" max="10" step="0.01" />
+							</div>
+							<div class="col-auto">
+								<button class="btn btn-primary">Save</button>
+							</div>
+						</form>
+						@if (Model.SavedEnrollmentId == grade.EnrollmentId)
+						{
+							<span class="text-success">Grade saved.</span>
+						}
+						else if (Model.ErrorMessage is not null)
+						{
+							<span class="text-danger">@Model.ErrorMessage</span>
+						}
+					</td>
+					<td></td>
+				</tr>
+			}
+		</tbody>
+	</table>
+	<nav aria-label="Grade pages">
+		<a class="btn btn-outline-secondary @(Model.PageNumber == 1 ? "disabled" : "")" asp-route-courseId="@Model.CourseId" asp-route-page="@(Model.PageNumber - 1)">Previous</a>
+		<span class="mx-2">Page @Model.PageNumber</span>
+		<a class="btn btn-outline-secondary" asp-route-courseId="@Model.CourseId" asp-route-page="@(Model.PageNumber + 1)">Next</a>
+	</nav>
+}

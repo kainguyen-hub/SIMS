@@ -36,6 +36,7 @@
                             <li class="nav-item"><a class="nav-link @(currentPage.StartsWith("/Import", StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty)" asp-page="/Import/Index" aria-current="@(currentPage.StartsWith("/Import", StringComparison.OrdinalIgnoreCase) ? "page" : null)">Import</a></li>
                             <li class="nav-item"><a class="nav-link @(currentPage.StartsWith("/Payments", StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty)" asp-page="/Payments/Index" aria-current="@(currentPage.StartsWith("/Payments", StringComparison.OrdinalIgnoreCase) ? "page" : null)">Payments</a></li>
                             <li class="nav-item"><a class="nav-link @(currentPage.StartsWith("/Announcements", StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty)" asp-page="/Announcements/Index" aria-current="@(currentPage.StartsWith("/Announcements", StringComparison.OrdinalIgnoreCase) ? "page" : null)">Announcements</a></li>
+                            <li class="nav-item"><a class="nav-link @(currentPage.StartsWith("/Grades", StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty)" asp-page="/Grades/Index" aria-current="@(currentPage.StartsWith("/Grades", StringComparison.OrdinalIgnoreCase) ? "page" : null)">Grades</a></li>
                             <li class="nav-item"><a class="nav-link @(currentPage.StartsWith("/Accounts", StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty)" asp-page="/Accounts/Index" aria-current="@(currentPage.StartsWith("/Accounts", StringComparison.OrdinalIgnoreCase) ? "page" : null)">Accounts</a></li>
                         }
                         @if (User.IsInRole("Lecturer"))
@@ -43,6 +44,7 @@
                             <li class="nav-item"><a class="nav-link @(currentPage.StartsWith("/Courses", StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty)" asp-page="/Courses/Index" aria-current="@(currentPage.StartsWith("/Courses", StringComparison.OrdinalIgnoreCase) ? "page" : null)">My Courses</a></li>
                             <li class="nav-item"><a class="nav-link @(currentPage.StartsWith("/Students", StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty)" asp-page="/Students/Index" aria-current="@(currentPage.StartsWith("/Students", StringComparison.OrdinalIgnoreCase) ? "page" : null)">Students in My Courses</a></li>
                             <li class="nav-item"><a class="nav-link @(currentPage.StartsWith("/Announcements", StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty)" asp-page="/Announcements/Index" aria-current="@(currentPage.StartsWith("/Announcements", StringComparison.OrdinalIgnoreCase) ? "page" : null)">Announcements</a></li>
+                            <li class="nav-item"><a class="nav-link @(currentPage.StartsWith("/Grades", StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty)" asp-page="/Grades/Index" aria-current="@(currentPage.StartsWith("/Grades", StringComparison.OrdinalIgnoreCase) ? "page" : null)">Grades</a></li>
                         }
                         @if (User.IsInRole("Student"))
                         {
